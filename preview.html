@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Bury St Edmunds Date Planner</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6f8;
+padding:40px;
+}
+
+.container{
+background:white;
+max-width:600px;
+margin:auto;
+padding:30px;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+h1{
+text-align:center;
+}
+
+select,button{
+width:100%;
+padding:12px;
+margin-top:10px;
+font-size:16px;
+border-radius:6px;
+}
+
+button{
+background:#ff5a7a;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+button:hover{
+background:#ff3e62;
+}
+
+.result{
+margin-top:25px;
+padding:20px;
+background:#fafafa;
+border-radius:10px;
+}
+
+.place{
+margin-top:10px;
+}
+
+a{
+color:#ff3e62;
+text-decoration:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Plan Our Date ❤️</h1>
+
+<label>Pick a day</label>
+
+<select id="day">
+<option value="">Choose</option>
+<option>Saturday</option>
+<option>Sunday</option>
+</select>
+
+<label>Time of day</label>
+
+<select id="time">
+<option value="">Choose</option>
+<option value="morning">Morning (Breakfast / Coffee)</option>
+<option value="afternoon">Afternoon (Lunch / Coffee)</option>
+<option value="evening">Evening (Dinner / Drinks)</option>
+</select>
+
+<label>What sounds best?</label>
+
+<select id="activity">
+<option value="">Choose</option>
+<option value="coffee">Coffee</option>
+<option value="food">Food</option>
+<option value="drinks">Drinks</option>
+</select>
+
+<button onclick="generateDate()">Plan Our Date</button>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+
+const coffee = [
+{name:"Blend Coffee & Wine Bar",
+map:"https://maps.google.com/?q=Blend+Coffee+Wine+Bar+Bury+St+Edmunds"},
+
+{name:"Midgar Coffee",
+map:"https://maps.google.com/?q=Midgar+Coffee+Bury+St+Edmunds"},
+
+{name:"Baileys 2 Coffee & Tearooms",
+map:"https://maps.google.com/?q=Baileys+2+Bury+St+Edmunds"},
+
+{name:"Bay Tree Cafe",
+map:"https://maps.google.com/?q=Bay+Tree+Cafe+Bury+St+Edmunds"}
+];
+
+const food = [
+{name:"Damson & Wilde",
+map:"https://maps.google.com/?q=Damson+and+Wilde+Bury+St+Edmunds"},
+
+{name:"Verve Bar & Restaurant",
+map:"https://maps.google.com/?q=Verve+Bury+St+Edmunds"},
+
+{name:"Francela Restaurant",
+map:"https://maps.google.com/?q=Francela+Bury+St+Edmunds"},
+
+{name:"Edmundo Lounge",
+map:"https://maps.google.com/?q=Edmundo+Lounge+Bury+St+Edmunds"}
+];
+
+const drinks = [
+{name:"Boosh Bar",
+map:"https://maps.google.com/?q=Boosh+Bar+Bury+St+Edmunds"},
+
+{name:"Oakes Barn",
+map:"https://maps.google.com/?q=Oakes+Barn+Bury+St+Edmunds"},
+
+{name:"The One Bull",
+map:"https://maps.google.com/?q=The+One+Bull+Bury+St+Edmunds"},
+
+{name:"Bar Twenty One",
+map:"https://maps.google.com/?q=Bar+Twenty+One+Bury+St+Edmunds"}
+];
+
+function randomPlace(list){
+return list[Math.floor(Math.random()*list.length)];
+}
+
+function generateDate(){
+
+const day=document.getElementById("day").value;
+const time=document.getElementById("time").value;
+const activity=document.getElementById("activity").value;
+
+if(!day||!time||!activity){
+document.getElementById("result").innerHTML="Please choose all options.";
+return;
+}
+
+let chosen;
+
+if(activity==="coffee"){
+chosen=randomPlace(coffee);
+}
+
+if(activity==="food"){
+chosen=randomPlace(food);
+}
+
+if(activity==="drinks"){
+chosen=randomPlace(drinks);
+}
+
+const walk={
+name:"Abbey Gardens Walk",
+map:"https://maps.google.com/?q=Abbey+Gardens+Bury+St+Edmunds"
+}
+
+const resultHTML=`
+
+<h3>Your Date Plan</h3>
+
+<b>${day} – ${time}</b>
+
+<div class="place">
+
+Start at:<br>
+<b>${chosen.name}</b><br>
+<a href="${chosen.map}" target="_blank">Open in Maps</a>
+
+</div>
+
+<div class="place">
+
+Then take a walk at:<br>
+<b>${walk.name}</b><br>
+<a href="${walk.map}" target="_blank">Open in Maps</a>
+
+</div>
+
+<div class="place">
+
+Optional final stop:<br>
+<b>${randomPlace(drinks).name}</b>
+
+</div>
+
+`;
+
+document.getElementById("result").innerHTML=resultHTML;
+
+}
+
+</script>
+
+</body>
+
+</html>
